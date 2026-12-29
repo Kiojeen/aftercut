@@ -1,6 +1,15 @@
 # aftercut
 
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="aftercut icon: a lit candle on a dark tile">
+</p>
+
 The power went out while your computer was writing files. Most are fine. A few are now empty, cut short or full of zeros, and you find out weeks later. aftercut finds them now.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/window-dark.png">
+  <img src="docs/pictures/window-light.png" width="700" alt="The aftercut window after a check: 3 damaged files and 1 suspect file, each with what is wrong, its path and how to get it back. One of them has an Arabic name.">
+</picture>
 
 ```
 aftercut              # check your home folder around the latest cut

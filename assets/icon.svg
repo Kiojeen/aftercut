@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A candle, for after the power cut. The PNG and ICO are made from this file. -->
+  <defs><radialGradient id="glow" cx="256" cy="176" r="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffab4a" stop-opacity="0.5"/><stop offset="1" stop-color="#ffab4a" stop-opacity="0"/></radialGradient><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect width="512" height="512" rx="112" fill="#151221"/>
+  <circle cx="256" cy="176" r="220" fill="url(#glow)" clip-path="url(#c)"/>
+  <path d="M196 262H316V420H196Z" fill="#fff0d6"/>
+  <path d="M272 262H316V420H272Z" fill="#f0cfa0"/>
+  <path d="M196 262A60 18 0 0 1 316 262V300A15 15 0 0 1 286 300V288A13 13 0 0 0 260 288V336A16 16 0 0 1 228 336V290A16 16 0 0 0 196 290Z" fill="#ffffff"/>
+  <path d="M256 256V222" stroke="#3a2415" stroke-width="12" stroke-linecap="round"/>
+  <path d="M256 70C268 112 312 138 312 184A56 56 0 0 1 200 184C200 138 244 112 256 70Z" fill="#ff9a3d"/>
+  <path d="M256 138C262 160 284 172 284 198A28 28 0 0 1 228 198C228 172 250 160 256 138Z" fill="#ffe9a8"/>
+  <path d="M140 412H372A20 20 0 0 1 372 452H140A20 20 0 0 1 140 412Z" fill="#c9622f"/>
+</svg>

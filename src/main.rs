@@ -1,4 +1,6 @@
 #[cfg(feature = "gui")]
+mod bidi;
+#[cfg(feature = "gui")]
 mod gui;
 
 use std::path::PathBuf;
