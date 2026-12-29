@@ -1,0 +1,64 @@
+name: Release
+run-name: Release aftercut ${{ github.ref_name }}
+
+# Started by hand: Actions, Release, Run workflow. Tests and builds everything, then makes a draft release
+# of the version in Cargo.toml.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # An older Ubuntu, so the program starts on older systems too.
+        os: [ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked
+      - name: Build for Linux
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked
+          mkdir -p dist/aftercut
+          cp target/release/aftercut contrib/aftercut.service README.md dist/aftercut/
+          tar -C dist -czf aftercut-linux-x86_64.tar.gz aftercut
+      - uses: actions/upload-artifact@v7
+        with:
+          name: for-${{ runner.os }}
+          path: "aftercut-*.*"
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          (cd files && sha256sum -- * > SHA256SUMS.txt)
+          gh release create "v$version" files/* --draft --target "$GITHUB_SHA" --title "aftercut $version" --notes "See the README."

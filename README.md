@@ -26,6 +26,10 @@ DAMAGED  /home/me/.config/app/settings.json
 
 It only reads. It never repairs, moves or deletes anything.
 
+## Install
+
+Download it from [Releases](https://github.com/Kiojeen/aftercut/releases), or build it with `cargo install --path .`
+
 ## How it works
 
 1. The systemd journal shows which boots ended without a shutdown. That includes crashes and hard resets.
