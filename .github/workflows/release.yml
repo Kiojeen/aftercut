@@ -35,7 +35,7 @@ jobs:
         run: |
           cargo build --release --locked
           mkdir -p dist/aftercut
-          cp target/release/aftercut contrib/aftercut.service README.md dist/aftercut/
+          cp target/release/aftercut contrib/aftercut.service README.md LICENSE dist/aftercut/
           tar -C dist -czf aftercut-linux-x86_64.tar.gz aftercut
       - uses: actions/upload-artifact@v7
         with:

@@ -3,6 +3,7 @@ name = "aftercut"
 version = "0.1.1"
 edition = "2024"
 description = "Find the files a power cut damaged"
+license = "MIT"
 
 [features]
 default = ["gui"]

@@ -65,3 +65,7 @@ After a cut you get one notification with the result.
 - Your user must be able to read the system journal (on Arch, be in the `wheel` group).
 - A file saved again after the restart is not checked.
 - A text file that lost its last lines cleanly looks normal, so it is not reported.
+
+## Licence
+
+[MIT](LICENSE).
